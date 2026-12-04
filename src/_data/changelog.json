@@ -4,9 +4,10 @@
       "version": "1.1.3",
       "build": "14",
       "title": "A smoother Review Cleanup window.",
-      "summary": "Fixes title-bar dragging and improves title readability in the direct edition.",
+      "summary": "Fixes title-bar dragging and improves title readability in both editions.",
       "releaseHistory": {
-        "direct": "2026-11-24"
+        "direct": "2026-11-24",
+        "appStore": "2026-12-01"
       },
       "highlights": [
         {
