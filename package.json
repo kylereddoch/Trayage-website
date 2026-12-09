@@ -18,12 +18,15 @@
     "check": "npm run build && npm test",
     "social:build": "node scripts/social-card.mjs",
     "tracking:links": "node scripts/placement-links.mjs",
-    "roadmap:sync": "node scripts/sync-roadmap.mjs"
+    "roadmap:sync": "node scripts/sync-roadmap.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.6",
     "@axe-core/playwright": "4.11.1",
+    "@cloudflare/build-output-utils": "1.0.0",
     "@playwright/test": "1.65.1",
+    "cf": "1.0.0",
     "fflate": "0.8.3",
     "gray-matter": "4.0.3"
   }
