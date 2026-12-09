@@ -13,6 +13,7 @@ export default defineConfig({
       runWorkerFirst: ['/assets/media/*.mp4']
     },
     workersDev: true,
+    domains: ['trayage.app', 'www.trayage.app'],
     observability: {
       enabled: true,
       headSamplingRate: 0.01,

@@ -48,4 +48,16 @@ Prepared December 9, 2026 from published commit `b5f50043e5ff482e4ddf3dd2e357c59
 
 Cloudflare preview: https://trayage-website.kylereddoch.workers.dev
 
-Production domain cutover and unattended deployment credentials are still pending. The old GitHub Pages certificate expired December 9, 2026, at 19:33:39 UTC. Cloudflare Full (strict) remains enabled.
+Production moved to Cloudflare on December 9, 2026. Both `trayage.app` and `www.trayage.app` are Worker custom domains with Cloudflare-managed DNS and certificates. The nine GitHub Pages website records were replaced; all seven mail and verification records were preserved. The GitHub Pages custom domain was removed. Cloudflare Full (strict) remains enabled.
+
+The old GitHub Pages certificate expired December 9, 2026, at 19:33:39 UTC, causing Cloudflare error 526. Hosting the site directly on Cloudflare removes that separate origin certificate dependency.
+
+GitHub Actions has the account ID and a dedicated, encrypted deployment token. The token has Workers Scripts Edit and Account Settings Read for the owning account, plus Workers Routes Edit and Zone Read restricted to `trayage.app`. The complete migration-branch pipeline passed all 90 tests, the publication guard, deployment validation, and deployment: https://github.com/kylereddoch/Trayage-website/actions/runs/48404130058. Main pushes use this same workflow.
+
+The zone's `Trayage canonical redirects` ruleset redirects HTTP and `www` directly to HTTPS on the apex, preserving the path and query string. Its ID is `793f950845604c2c947043b6691ba86e`. The original response-header ruleset was preserved unchanged.
+
+Live verification passed for the homepage, download, privacy, blog, roadmap, support, sitemap, robots, canonical redirects, and real 404 responses. Production remains indexable; the workers.dev preview sends `X-Robots-Tag: noindex`. All four MP4s passed probe, seek, suffix, and invalid-range checks. The 38-second walkthrough played in a browser without errors. Checkout attribution and the Tinylytics opt-out were also verified in the browser without making a purchase.
+
+The Sparkle appcast matches `public/updates/appcast.xml` byte-for-byte (SHA-256 `897fe007ce7bf9c04202294283a033f04c6b0f7c9130a986e78582ff364b6a66`). App installers remain on GitHub Releases.
+
+Recovery snapshots are local and ignored under `.cloudflare/`: `pre-cutover-2026-12-09.json`, `github-pages-before.json`, and `live-verification-2026-12-09.json`. Prefer deploying a known-good repository revision to Cloudflare for rollback; reverting DNS to GitHub Pages alone would restore the expired-origin-certificate problem.
