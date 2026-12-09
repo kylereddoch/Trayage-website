@@ -9,6 +9,7 @@ playwright-report/
 artifacts/
 output/
 .cache/
+.cloudflare/
 .env
 .env.*
 !.env.example

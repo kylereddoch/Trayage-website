@@ -30,6 +30,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'public/assets': 'assets' });
   // Sparkle signs the exact XML bytes; pass the feed through without rendering.
   eleventyConfig.addPassthroughCopy({ 'public/updates': 'updates' });
+  eleventyConfig.addPassthroughCopy({ 'public/_headers': '_headers' });
   eleventyConfig.addWatchTarget('./public/assets/');
   eleventyConfig.setServerPassthroughCopyBehavior('copy');
   eleventyConfig.setServerOptions({
