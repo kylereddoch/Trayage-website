@@ -1,3 +1,4 @@
+import { promotionFor, saleBanner } from './_lib/promotion.js';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import socialCards from './_data/socialCards.json' with { type: 'json' };
@@ -95,6 +96,7 @@ export function icon(name, className = '') {
 export function layout({ title, seoTitle, description, path = '', body, base, site, releases, kind = '', noindex = false, article = false, published, updated, category, collections, faqs, articleImage, articleText, socialKey, landingPage = false }) {
   const url = (part = '') => `${base}${part}`;
   const isHome = path === '';
+  const sale = promotionFor(site);
   const publisherBrand = escape(site.publisherBrand || site.publisher);
   const publisherLabel = site.publisherMark ? `<span class="publisher-brand"><img src="${escape(url(site.publisherMark))}" alt="" width="26" height="26"><span>${publisherBrand}</span></span>` : publisherBrand;
   const publisherCredit = site.publisherURL ? `<a href="${escape(site.publisherURL)}">${publisherLabel}</a>` : publisherLabel;
@@ -148,17 +150,20 @@ export function layout({ title, seoTitle, description, path = '', body, base, si
   <link rel="icon" type="image/png" sizes="48x48" href="${url('assets/brand-violet/favicon.png')}">
   <link rel="apple-touch-icon" sizes="180x180" href="${url('assets/brand-violet/apple-touch-icon.png')}">
   <script src="${url('assets/theme.js')}?v=${assetVersion('theme.js')}"></script>
+  ${sale ? `<script src="${url('assets/promotion.js')}?v=${assetVersion('promotion.js')}" data-sale-start="${escape(sale.startsAt)}" data-sale-end="${escape(sale.endsAt)}" data-sale-code="${escape(sale.code)}"></script>` : ''}
   <link rel="stylesheet" href="${url('assets/site.css')}">
   <link rel="stylesheet" href="${url('assets/theme.css')}?v=${assetVersion('theme.css')}">
   <link rel="stylesheet" href="${url('assets/pages.css')}">
   ${path.startsWith('blog/') ? `<link rel="stylesheet" href="${url('assets/blog.css')}?v=${assetVersion('blog.css')}">` : ''}
   <link rel="stylesheet" href="${url('assets/redesign.css')}?v=${redesignVersion}">
+  ${sale ? `<link rel="stylesheet" href="${url('assets/promotion.css')}?v=${assetVersion('promotion.css')}">` : ''}
   <script src="${url('assets/featured.js')}?v=${assetVersion('featured.js')}" defer></script>
   ${isHome ? `<script src="${url('assets/screenshot.js')}?v=${assetVersion('screenshot.js')}" defer></script>` : ''}
   ${article ? `<script src="${url('assets/share.js')}" defer></script>` : ''}
 </head>
 <body class="${kind}">
   <a class="skip-link" href="#main">Skip to content</a>
+  ${saleBanner(base, site)}
   <header class="site-header wrap">
     <a class="brand" href="${url()}" aria-label="Trayage home"><picture><source data-dark-source media="(prefers-color-scheme: dark)" srcset="${url('assets/brand-violet/trayage-app-icon-dark-96.png')}"><img src="${url('assets/brand-violet/trayage-app-icon-96.png')}" width="43" height="43" alt=""></picture><span>Trayage<span class="brand-dot">.</span></span></a>
     ${landingPage ? '' : `<nav aria-label="Main navigation">

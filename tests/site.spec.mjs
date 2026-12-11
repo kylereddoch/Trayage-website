@@ -100,7 +100,7 @@ test('one-time offer uses approved pricing and only enables verified release cha
     await expect(page.locator('#direct code')).toHaveText(releases.direct.sha256);
     if (!site.checkoutEnabled) await expect(page.locator('#direct')).toContainText('New license purchases are still being finalized');
   } else await expect(page.locator('#direct')).toContainText('after release checks');
-  if (channelIsLive(releases,'appStore')) await expect(page.locator('#mac-app-store a')).toHaveAttribute('href',releases.appStore.url);
+  if (channelIsLive(releases,'appStore')) await expect(page.locator('#mac-app-store [data-analytics-placement="app-store-card"]')).toHaveAttribute('href',releases.appStore.url);
   else await expect(page.locator('#mac-app-store')).toContainText('Coming soon to the Mac App Store.');
   await page.goto(hosts[0].url);
   await expect(page.locator(`a[href="${site.links.licenses}"]`)).toHaveCount(1);
@@ -175,7 +175,7 @@ test('Tinylytics event tracking covers outbound, contact, and download links',as
   }
   await page.goto(hosts[0].url+'download/');
   await expect(page.locator(`#direct a[href="${releases.direct.url}"]`)).toHaveAttribute('data-tinylytics-event','file.download');
-  await expect(page.locator(`a[href="${site.links.oneTime}"]`).first()).toHaveAttribute('data-tinylytics-event','purchase.checkout');
+  await expect(page.locator('.direct-purchase a')).toHaveAttribute('data-tinylytics-event','purchase.checkout');
   await page.goto(hosts[0].url+'support/');
   await expect(page.locator(`a[href="${site.links.licenses}"]`).first()).toHaveAttribute('data-tinylytics-event','license.portal');
   await expect(page.locator(`a[href="${site.links.billing}"]`).first()).toHaveAttribute('data-tinylytics-event','billing.portal');

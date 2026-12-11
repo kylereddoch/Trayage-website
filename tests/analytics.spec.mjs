@@ -23,7 +23,7 @@ test('local root and project-path previews never load the production embed or co
     await page.goto(base);
     await page.locator('.hero-actions .button').click();
     await expect(page.locator('#direct a[data-tinylytics-event="file.download"]')).toHaveAttribute('data-tinylytics-event-value', `${releases.direct.url.split('/').pop()}:direct-card`);
-    await expect(page.locator('[data-tinylytics-event="store.view"]')).toHaveAttribute('data-tinylytics-event-value', 'mac-app-store:app-store-card');
+    await expect(page.locator('[data-analytics-placement="app-store-card"]')).toHaveAttribute('data-tinylytics-event-value', 'mac-app-store:app-store-card');
     await expect(page.locator('[data-tinylytics-event="purchase.checkout"]')).toHaveAttribute('data-tinylytics-event-value', 'direct:direct-card');
     await expect(page.locator('[data-tinylytics-event="beta.view"]')).toHaveAttribute('data-tinylytics-event-value', 'testflight:beta-card');
     await page.goto(base);

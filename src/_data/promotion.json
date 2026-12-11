@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Black Friday",
+  "percentOff": 30,
+  "priceUSD": "6.99",
+  "code": "TRAYAGEBF",
+  "startsAt": "2026-11-20T00:00:00-08:00",
+  "endsAt": "2027-01-05T00:00:00-08:00",
+  "endLabel": "January 4, 2027",
+  "shortEndLabel": "Jan 4",
+  "detailsPath": "blog/trayage-black-friday-2026/",
+  "appleRedeemURL": "https://apps.apple.com/redeem?ctx=offercodes&id=6810382134&code=TRAYAGEBF"
+}

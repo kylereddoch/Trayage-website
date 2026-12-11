@@ -17,6 +17,9 @@ import renderRoadmap from '../src/roadmap.11ty.js';
 import { home } from '../src/home.mjs';
 import { layout } from '../src/layout.mjs';
 
+import promotion from '../src/_data/promotion.json' with {type:'json'};
+import {promotionTime} from './helpers/promotion.mjs';
+
 const readySite = {...site, publicationApproved:true, policiesApproved:true, releaseReady:true, checkoutEnabled:false};
 const preparing = {...releases, direct:{...releases.direct,status:'preparing'}, appStore:{...releases.appStore,status:'preparing'}};
 // Render-only fixtures. These links are not asserted to be published and are never requested.
@@ -133,6 +136,7 @@ test('changelog preserves prerelease status, separate channel dates, and older r
 });
 
 test('changelog and purchase wording retain the publisher and developer distinction', async ({page}) => {
+  await page.clock.setFixedTime(promotionTime);
   await page.goto('http://127.0.0.1:4176/Trayage-website/changelog/');
   const released = entryReleases(changelog.entries[0],releases);
   if (!Object.keys(released).length) await expect(page.locator(`#version-${changelog.entries[0].version.replaceAll('.', '-')}-build-${changelog.entries[0].build}`)).toContainText(`Prerelease · Build ${changelog.entries[0].build}`);
@@ -142,7 +146,7 @@ test('changelog and purchase wording retain the publisher and developer distinct
   await page.goto('http://127.0.0.1:4176/Trayage-website/download/');
   await expect(page.locator('#mac-app-store')).toContainText(/free download with in-app purchases/i);
   await expect(page.locator('#mac-app-store')).toContainText('no automatic charge');
-  await expect(page.locator('#mac-app-store')).toContainText('Separate US$9.99 one-time in-app unlock');
+  expect(await page.locator('#mac-app-store').innerText()).toContain(`Separate US$${promotion.enabled ? `${promotion.priceUSD} with ${promotion.code}` : site.pricing.oneTimeUSD} one-time in-app unlock`);
   await page.goto('http://127.0.0.1:4176/Trayage-website/terms/');
   await expect(page.locator('#publisher')).toContainText('published by Kyle Reddoch under the RelayByte brand');
   await expect(page.locator('#apple')).toContainText('File review is free.');
@@ -155,7 +159,7 @@ test('roadmap anchors, download status and media archive work in the browser',as
   await expect(page.locator('#completed .roadmap-item')).toHaveCount(roadmap.items.filter(item=>item.status==='completed').length);
   if (roadmap.items.some(item=>item.status==='completed'&&!item.release)) await expect(page.locator('#completed')).toContainText('Built · not released');
   await page.goto('http://127.0.0.1:4176/Trayage-website/download/');
-  await expect(page.locator('main a[href^="https://apps.apple.com"]')).toHaveCount(channelIsLive(releases,'appStore')?1:0);
+  await expect(page.locator('main [data-analytics-placement="app-store-card"]')).toHaveCount(channelIsLive(releases,'appStore')?1:0);
   await expect(page.locator('main a[href^="https://buy.stripe.com"]')).toHaveCount(site.checkoutEnabled?1:0);
   await page.goto('http://127.0.0.1:4176/Trayage-website/media-kit/');
   const downloaded=page.waitForEvent('download');

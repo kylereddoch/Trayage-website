@@ -5,6 +5,10 @@ import placements from '../src/_data/placements.json' with {type:'json'};
 import {placementLinks} from '../scripts/placement-links.mjs';
 import {isolatedProduction} from './helpers/analytics.mjs';
 
+import {promotionTime, promotionCheckout} from './helpers/promotion.mjs';
+
+test.beforeEach(async ({page}) => { await page.clock.setFixedTime(promotionTime); });
+
 const id = 'bf2026_x_personal_reminder';
 const checkout = '[data-tinylytics-event="purchase.checkout"]';
 const reference = href => new URL(href).searchParams.get('client_reference_id');
@@ -19,10 +23,10 @@ test('campaign survives blog, homepage and download page; one Tinylytics click c
   await expect(page).toHaveURL(`${site.origin}/?via=${id}`);
   await page.locator('.hero-actions .button span').click();
   await expect(page).toHaveURL(`${site.origin}/download/?via=${id}`);
-  await expect(page.locator(checkout)).toHaveAttribute('href', placementLinks(id).stripe);
+  await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(placementLinks(id).stripe));
   await expect(page.locator(checkout)).toHaveAttribute('data-tinylytics-event-value', `direct:direct-card|via:${id}`);
   await expect(page.locator('#direct a[data-tinylytics-event="file.download"]')).toHaveAttribute('href', releases.direct.url);
-  const apple = await page.locator('[data-tinylytics-event="store.view"]').getAttribute('href');
+  const apple = await page.locator('[data-analytics-placement="app-store-card"]').getAttribute('href');
   expect(new URL(apple).searchParams.has('via')).toBe(false);
   expect(new URL(apple).searchParams.has('client_reference_id')).toBe(false);
   await expect.poll(() => hits.filter(hit => !hit.event).length).toBe(3);
@@ -48,7 +52,7 @@ test('link catalog uses distinct placement references and the existing Stripe Pa
   expect(refs.size).toBe(Object.keys(placements).length);
   const product = 'bf2026_x_trayage_reminder';
   await page.goto(`${site.origin}/download/?via=${product}`);
-  await expect(page.locator(checkout)).toHaveAttribute('href', placementLinks(product).stripe);
+  await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(placementLinks(product).stripe));
   expect(() => placementLinks('visitor@example.com')).toThrow('Unknown placement');
 });
 
@@ -61,7 +65,7 @@ test('known legacy referrals remain directory referrals, while complete register
     ['utm_source=x&utm_medium=social&utm_campaign=black_friday_2026&utm_content=personal_reminder',id]
   ]) {
     await page.goto(`${site.origin}/download/?${query}`);
-    await expect(page.locator(checkout)).toHaveAttribute('href', placementLinks(expected).stripe);
+    await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(placementLinks(expected).stripe));
   }
 });
 
@@ -71,7 +75,7 @@ test('unknown, personal, ambiguous and partial tags do not become Stripe referen
     `via=${id}&via=bf2026_x_trayage_reminder`, 'utm_source=x&utm_campaign=black_friday_2026',
     'via=unknown&ref=macbase.app', 'ref=macbase.app&ref=macpip']) {
     await page.goto(`${site.origin}/download/?${query}`);
-    await expect(page.locator(checkout)).toHaveAttribute('href', site.links.oneTime);
+    await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(site.links.oneTime));
     await expect(page.locator(checkout)).toHaveAttribute('data-tinylytics-event-value', 'direct:direct-card');
   }
 });
@@ -83,7 +87,7 @@ for (const mode of ['existing opt-out', 'query opt-out', 'storage unavailable'])
       Object.defineProperty(window, 'localStorage', {get() { throw new Error('Storage unavailable'); }});
     });
     await page.goto(`${site.origin}/download/?via=${id}${mode==='query opt-out'?'&ti=true':''}`);
-    await expect(page.locator(checkout)).toHaveAttribute('href', site.links.oneTime);
+    await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(site.links.oneTime));
     await expect(page.locator('.header-cta')).toHaveAttribute('href', '/download/');
     expect(hits).toEqual([]);
   });
@@ -92,7 +96,7 @@ for (const mode of ['existing opt-out', 'query opt-out', 'storage unavailable'])
 test('blocked analytics and disabled JavaScript leave checkout usable', async ({page, browser}) => {
   const hits = await isolatedProduction(page, {blocked:true});
   await page.goto(`${site.origin}/download/?via=${id}`);
-  await expect(page.locator(checkout)).toHaveAttribute('href', placementLinks(id).stripe);
+  await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(placementLinks(id).stripe));
   expect(hits).toEqual([]);
   const context = await browser.newContext({javaScriptEnabled:false});
   const plain = await context.newPage();
@@ -135,7 +139,7 @@ test('restoring a cached page rechecks opt-out and never appends a placement twi
     localStorage.setItem('tinylytics_ignore', 'true');
     window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));
   });
-  await expect(page.locator(checkout)).toHaveAttribute('href', site.links.oneTime);
+  await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(site.links.oneTime));
   await expect(page.locator(checkout)).toHaveAttribute('data-tinylytics-event-value', 'direct:direct-card');
 });
 
@@ -144,7 +148,7 @@ test('root and project-path previews neither attribute checkout nor contact anal
   await page.route('https://tinylytics.app/**', route => { requests.push(route.request().url()); return route.abort(); });
   for (const base of ['http://127.0.0.1:4175/', 'http://127.0.0.1:4176/Trayage-website/']) {
     await page.goto(`${base}download/?via=${id}`);
-    await expect(page.locator(checkout)).toHaveAttribute('href', site.links.oneTime);
+    await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(site.links.oneTime));
   }
   expect(requests).toEqual([]);
 });

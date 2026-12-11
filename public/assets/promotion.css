@@ -1,0 +1,81 @@
+@layer redesign {
+  :root:not([data-sale-active]) [data-sale],
+  :root[data-sale-active] [data-regular-price] { display: none !important; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .sale-banner {
+    --sale-banner-bg: #322345;
+    --sale-banner-ink: #f6f2ff;
+    --sale-banner-label: #dfcaff;
+    --sale-banner-detail: #dfd4ed;
+    --sale-banner-border: #6b4b8f;
+    color: var(--sale-banner-ink);
+    background: var(--sale-banner-bg);
+    border-bottom: 1px solid var(--sale-banner-border);
+  }
+  :root[data-theme="dark"] .sale-banner {
+    --sale-banner-bg: #bda0ed;
+    --sale-banner-ink: #211a2e;
+    --sale-banner-label: #38284c;
+    --sale-banner-detail: #38284c;
+    --sale-banner-border: #d4baff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sale-banner {
+      --sale-banner-bg: #bda0ed;
+      --sale-banner-ink: #211a2e;
+      --sale-banner-label: #38284c;
+      --sale-banner-detail: #38284c;
+      --sale-banner-border: #d4baff;
+    }
+  }
+  .sale-banner-inner { min-height: 51px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 9px; }
+  .sale-banner p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; font-size: .84rem; }
+  .sale-banner-label { color: var(--sale-banner-label); text-transform: uppercase; font-size: .67rem; font-weight: 650; letter-spacing: .1em; }
+  .sale-banner-detail { color: var(--sale-banner-detail); }
+  .sale-banner a { color: var(--sale-banner-ink); display: inline-flex; align-items: center; gap: 16px; min-height: 32px; font-size: .83rem; font-weight: 600; text-underline-offset: 4px; white-space: nowrap; }
+  .sale-banner a:focus-visible { outline-color: var(--sale-banner-ink); }
+  .hero-offer > p { margin: 0; }
+  .hero-sale { margin-top: 14px; padding-left: 16px; border-left: 3px solid var(--orange); text-align: left; }
+  .hero-sale-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--orange); font-size: .78rem; font-weight: 600; }
+  .sale-badge { display: inline-flex; border-radius: 5px; padding: 2px 8px; background: var(--surface-chrome); color: var(--orange); font-size: .7rem; font-weight: 700; letter-spacing: .015em; white-space: nowrap; }
+  .sale-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin-top: 7px; line-height: 1.25; }
+  .sale-price > strong { color: var(--ink); font-size: 1.8rem; font-weight: 650; letter-spacing: -.045em; }
+  .sale-once { color: var(--ink-secondary); font-size: .85rem; }
+  .sale-original { color: var(--muted); margin-left: 5px; font-size: .95rem; }
+  .sale-original s { text-decoration-thickness: 1px; }
+  .sale-terms { margin-top: 7px; color: var(--muted); font-size: .78rem; line-height: 1.7; }
+  .sale-terms strong { color: var(--ink-secondary); font-weight: 600; letter-spacing: .025em; }
+  .sale-terms a { color: var(--orange); text-underline-offset: 3px; }
+  .pricing-sale .sale-price > strong { font-size: 2.35rem; }
+  .pricing-sale .sale-terms { margin-top: 9px; }
+  :root[data-sale-active] .pricing-strip { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+  .sale-download-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: -8px; margin-bottom: 24px; padding-block: 18px; border-block: 1px solid var(--line); scroll-margin-top: 25px; }
+  .sale-download-intro p { font-size: .91rem; color: var(--muted); }
+  .sale-download-intro strong { color: var(--ink); }
+  .sale-download-intro a { color: var(--orange); font-size: .83rem; text-underline-offset: 3px; }
+  :root[data-sale-active] .download-page .document-header { padding-block: 22px 28px; }
+  :root[data-sale-active] .download-page .document-header .back-link { display: none; }
+  :root[data-sale-active] .download-page .document-header h1 { font-size: clamp(2.5rem, 3.8vw, 3.4rem); margin-top: 0; }
+  :root[data-sale-active] .download-page .document-header .lede { margin-top: 20px; max-width: 860px; font-size: 1rem; }
+  :root[data-sale-active] .download-page .document-meta { margin-top: 18px; }
+  .download-sale { margin: 0 0 22px; padding: 20px 22px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--line); }
+  .download-sale .sale-price > strong { font-size: 2.7rem; }
+  .download-option .apple-sale-action { margin-top: 18px; }
+  .download-option .apple-sale-action .button { margin-top: 0; }
+  .apple-sale-action p { text-align: center; margin-top: 10px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+  .direct-purchase .sale-terms { text-align: center; }
+  @media (max-width: 800px) {
+    .sale-banner-inner { align-items: center; }
+    .sale-banner p { gap: 2px 10px; font-size: .78rem; }
+    .sale-banner-label { width: 100%; }
+    .sale-banner-detail { display: none; }
+    :root[data-sale-active] .pricing-strip { padding: 24px; }
+  }
+  @media (max-width: 480px) {
+    .sale-banner-inner { gap: 10px; }
+    .sale-banner a { font-size: .76rem; gap: 5px; min-height: 44px; }
+    .download-sale { padding: 17px; }
+    .download-sale .sale-price > strong { font-size: 2.3rem; }
+    .sale-download-intro { margin-top: 0; }
+  }
+}
