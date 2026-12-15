@@ -27,7 +27,7 @@ The `workers.dev` address sends `X-Robots-Tag: noindex`. Website analytics alrea
 
 The deploy command uses the pinned local Cloudflare CLI and retries the same prebuilt output after temporary API or connection failures. It makes at most five attempts, waiting 30, 60, 120, and 240 seconds between failures. HTTP 429/5xx and recognized temporary connection errors are retryable; authentication, permissions, invalid configuration, cancelled commands, and unrecognized errors stop immediately. Exhausting retries still fails the workflow. The deployment step has a 15-minute limit. `npm run deploy:cloudflare -- --dry-run` validates this command without publishing.
 
-On December 15, [Cloudflare's Workers API incident](https://www.cloudflarestatus.com/incidents/opouehn312z5) overlapped two failed production uploads with error 10013 / HTTP 500. Builds and tests passed, and the incident was marked resolved at 18:47 UTC. The retry handling prevents a brief provider error from requiring a manual release; it does not bypass the publication guard or hide a lasting outage. After a longer incident is resolved, use GitHub Actions **Re-run failed jobs** to retry the affected release.
+On December 15, two production deployment attempts failed with error 10013 / HTTP 500 despite passing builds and tests. [Cloudflare's Workers API incident](https://www.cloudflarestatus.com/incidents/opouehn312z5) was reported between the two failures and marked resolved at 18:47 UTC. The retry handling prevents a brief provider error from requiring a manual release; it does not bypass the publication guard or hide a lasting outage. After a longer incident is resolved, use GitHub Actions **Re-run failed jobs** to retry the affected release.
 
 Repository secrets required:
 
