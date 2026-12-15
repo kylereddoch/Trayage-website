@@ -12,7 +12,7 @@ npm test
 REQUIRE_PUBLICATION_APPROVAL=1 SITE_BASE_PATH='' npm run build
 npm run build:cloudflare
 CF_SEND_TELEMETRY=false npx cf deploy --prebuilt --dry-run
-CF_SEND_TELEMETRY=false npx cf deploy --prebuilt
+npm run deploy:cloudflare
 ```
 
 `build:cloudflare` packages the existing `dist` output using Cloudflare's pinned Build Output utilities. It checks the Free plan's 20,000-file and 25 MiB-per-file limits. It copies the Sparkle feed unchanged.
@@ -24,6 +24,10 @@ The `workers.dev` address sends `X-Robots-Tag: noindex`. Website analytics alrea
 ## Automatic publishing
 
 `.github/workflows/pages.yml` preserves pushes to `main`, manual runs, and approved roadmap issue events. Tests and the publication build must succeed before the deployment step receives credentials. Build work remains in GitHub Actions, outside Cloudflare's build-minute allowance.
+
+The deploy command uses the pinned local Cloudflare CLI and retries the same prebuilt output after temporary API or connection failures. It makes at most five attempts, waiting 30, 60, 120, and 240 seconds between failures. HTTP 429/5xx and recognized temporary connection errors are retryable; authentication, permissions, invalid configuration, cancelled commands, and unrecognized errors stop immediately. Exhausting retries still fails the workflow. The deployment step has a 15-minute limit. `npm run deploy:cloudflare -- --dry-run` validates this command without publishing.
+
+On December 15, [Cloudflare's Workers API incident](https://www.cloudflarestatus.com/incidents/opouehn312z5) overlapped two failed production uploads with error 10013 / HTTP 500. Builds and tests passed, and the incident was marked resolved at 18:47 UTC. The retry handling prevents a brief provider error from requiring a manual release; it does not bypass the publication guard or hide a lasting outage. After a longer incident is resolved, use GitHub Actions **Re-run failed jobs** to retry the affected release.
 
 Repository secrets required:
 
