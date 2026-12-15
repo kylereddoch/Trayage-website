@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { contentDate } from '../src/_lib/content-index.js';
 import { publishedPosts } from './helpers/blog-posts.mjs';
 
+const datedPages = await Promise.all(['index', 'blog/index', 'blog/guides', 'freelancers', 'students', 'developers', 'compare'].map(async name => (await import(`../src/${name}.11ty.js`)).data));
+
 for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
   test(`Search structure at ${base}: visible facts, author, categories, dates, and images agree`, async ({ browser, request }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
@@ -19,6 +21,17 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
         const text = await page.evaluate(html => new DOMParser().parseFromString(html, 'text/html').body.textContent, q.acceptedAnswer.text);
         expect(text).toBe(questions[i].answer);
       }
+      for (const landing of datedPages.filter(data => data.landingPage)) {
+        await page.goto(host + landing.path, {waitUntil: 'domcontentloaded'});
+        const nodes = await graph();
+        const answers = nodes.find(node => node['@type'] === 'FAQPage');
+        const visibleAnswers = await page.locator('.audience-answer').evaluateAll(nodes => nodes.map(node => ({ question: node.querySelector('h3').textContent, answer: node.querySelector('p').textContent })));
+        expect(answers.mainEntity.map(question => ({ question: question.name, answer: question.acceptedAnswer.text }))).toEqual(visibleAnswers);
+        await expect(page.locator(new URL(answers.url).hash)).toHaveCount(1);
+        expect(nodes.find(node => node['@type'] === 'WebPage').dateModified).toBe(contentDate(landing.updated));
+        await expect(page.locator('.hero-description')).toContainText(/storage/i);
+        await expect(page.locator('main a[href$="blog/free-up-space-on-mac/"]')).toHaveAttribute('href', `${base}blog/free-up-space-on-mac/`);
+      }
       for (const route of ['blog/', 'blog/guides/', 'blog/product-news/']) {
         await page.goto(host + route, {waitUntil: 'domcontentloaded'});
         const nodes = await graph();
@@ -27,14 +40,14 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
         expect(items.itemListElement.map(item => item.name)).toEqual(await page.locator('.blog-card h2').allTextContents());
         expect(items.numberOfItems).toBe(await page.locator('.blog-card').count());
       }
-      for (const slug of ['clean-up-mac-downloads', 'can-you-delete-dmg-files', 'introducing-trayage', 'check-duplicate-files-on-mac']) {
-        await page.goto(`${host}blog/${slug}/`, {waitUntil: 'domcontentloaded'});
+      const featuredAndExamplePosts = publishedPosts.filter(post => post.featured || ['blog/clean-up-mac-downloads/', 'blog/can-you-delete-dmg-files/', 'blog/introducing-trayage/', 'blog/check-duplicate-files-on-mac/'].includes(post.path));
+      for (const post of featuredAndExamplePosts) {
+        await page.goto(host + post.path, {waitUntil: 'domcontentloaded'});
         const article = (await graph()).find(node => node['@type'] === 'BlogPosting');
         expect(article.headline).toBe(await page.locator('h1').textContent());
         expect(article.author.name).toBe('Kyle Reddoch');
         expect(article.author.url).toBe(`https://trayage.app${base}about/`);
         await expect(page.locator('[rel="author"]')).toHaveAttribute('href', `${base}about/`);
-        const post = publishedPosts.find(post => post.path === `blog/${slug}/`);
         expect(article.dateModified).toBe(post.modified);
         expect(article.datePublished).toBe(new Date(post.date).toISOString());
         if (post.updated) {
@@ -55,10 +68,10 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
         return [...doc.querySelectorAll('url')].map(node => ({ url: node.querySelector('loc').textContent, modified: node.querySelector('lastmod')?.textContent }));
       }, sitemap);
       const articleDates = new Map(publishedPosts.map(post => [`https://trayage.app${base}${post.path}`, post.modified]));
+      const pageDates = new Map(datedPages.map(data => [`https://trayage.app${base}${data.path}`, contentDate(data.updated)]));
       for (const entry of dates) {
         if (articleDates.has(entry.url)) expect(entry.modified, entry.url).toBe(articleDates.get(entry.url));
-        else if (['for-freelancers/', 'for-students/', 'for-developers/'].some(slug => entry.url.endsWith(slug))) expect(entry.modified).toBe('2026-11-03T00:00:00.000Z');
-        else if (entry.url.endsWith('compare/')) expect(entry.modified).toBe('2026-10-14T00:00:00.000Z');
+        else if (pageDates.has(entry.url)) expect(entry.modified, entry.url).toBe(pageDates.get(entry.url));
         else expect(entry.modified).toBeUndefined();
       }
     } finally { await context.close(); }

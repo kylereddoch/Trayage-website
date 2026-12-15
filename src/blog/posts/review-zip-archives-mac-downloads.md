@@ -1,11 +1,14 @@
 ---
-title: "ZIP Files in Mac Downloads: Decide What to Keep Before Cleanup"
-seoTitle: "Review ZIP Archives in Downloads on Mac Before Cleanup"
-description: "Check whether a ZIP archive is an original, an already-extracted copy or a file you still need. Use Finder and Trayage to make review-first decisions."
+title: "Can You Delete ZIP Files After Extracting Them on Mac?"
+seoTitle: "Can You Delete ZIP Files After Extracting on Mac? — Trayage"
+description: "Check that extracted files are complete and saved before removing a ZIP archive. Review what to keep and when deletion frees Mac storage."
 date: 2026-11-24
+updated: 2026-12-15
 category: Guides
 articleImage: assets/blog/zip-archives/zip-review.png
 ---
+
+**You can usually delete a ZIP after extracting it if the files are complete, saved, and you no longer need the original archive.** Keep it when it is your only verified original, an important backup, or a copy you may need to send again. Removing an unneeded archive can help free Mac storage once Trash is emptied.
 
 <figure>
 <img src="{{ base }}assets/blog/zip-archives/zip-review.png" alt="Trayage's review window showing sample ZIP archives, with no files selected for cleanup." width="2310" height="1524" loading="eager" fetchpriority="high" decoding="async">
@@ -62,6 +65,12 @@ Trayage's useful role is surfacing the candidates and keeping the final choice w
 When cleanup is available and you have decided to remove a file, check only that item, choose **Move to Trash…**, and review the confirmation before continuing. Trayage does not empty the Trash for you. Keep a separate backup of important work, and review Trash before emptying it yourself.
 
 ## Step 5: Keep a repeatable rule
+
+If storage space is the reason for the review, remember that moving a ZIP into another folder on the same disk does not free space. Moving it to Trash also keeps it on the disk until you review and empty Trash yourself. The archive's displayed size may differ from the physical space recovered.
+
+{% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
+The [Mac storage guide]({{ base }}{{ storagePost.data.path }}) explains how to check what's using the disk and where Downloads fits.
+{% endif %}{% endfor %}
 
 You don't need a complicated file-retention policy for every download. For project archives, a practical rule is: **keep the received original until the project is complete and the important contents are stored in their intended location.** Then make an explicit decision about the archive.
 

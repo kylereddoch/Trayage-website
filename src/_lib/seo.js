@@ -1,7 +1,7 @@
 import { channelIsLive } from './releases.js';
 import { breadcrumbItems, listedPosts, contentDate } from './content-index.js';
 
-export const appDescription = 'Trayage is a Downloads cleanup app for Mac that flags installers, likely duplicates, and large or older files. Review free. Confirm what moves to Trash.';
+export const appDescription = 'Find large downloads, old installers, and likely duplicates taking up Mac storage. Review files free with Trayage and choose what moves to Trash.';
 
 export const isIndexable = (site, path, noindex = false) => Boolean(site.publicationApproved && site.origin && path !== '404.html' && !noindex);
 export const absoluteURL = (site, base, path = '') => new URL(`${base}${path}`, site.origin).href;
@@ -18,7 +18,8 @@ export function structuredData({ site, releases, base, path, title, description,
     '@type': path === 'support/' ? ['ContactPage', 'FAQPage'] : path === 'about/' ? 'AboutPage' : ['blog/', 'blog/guides/', 'blog/product-news/'].includes(path) ? 'CollectionPage' : 'WebPage',
     '@id': `${canonical}#webpage`, url: canonical, name: title, description,
     inLanguage: 'en-US', isPartOf: { '@id': website['@id'] },
-    publisher: { '@id': publisher['@id'] }
+    publisher: { '@id': publisher['@id'] },
+    ...(updated ? { dateModified: contentDate(updated) } : {})
   };
   const graph = [publisher, website, page];
   const blog = { '@type': 'Blog', '@id': `${url('blog/')}#blog`, url: url('blog/'), name: 'Trayage Blog', inLanguage: 'en-US', publisher: { '@id': publisher['@id'] }, isPartOf: { '@id': website['@id'] } };

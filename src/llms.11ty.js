@@ -17,15 +17,14 @@ export default function ({ site, releases, base, collections }) {
   // Never expose draft-preview content through this public machine-readable index.
   const guides = (collections.sitePages || [])
     .filter(page => page.data.article && page.data.category === 'Guides' && !page.data.draft && isIndexable(site, page.data.path, page.data.noindex))
-    .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || b.date - a.date)
-    .slice(0, 4);
+    .sort((a, b) => Number(Boolean(b.data.featured)) - Number(Boolean(a.data.featured)) || b.date - a.date);
   return `# ${site.name}
 
 > ${appDescription}
 
 Trayage reviews files locally in a folder you choose on macOS ${releases.minimumMacOS} or later. Suggestions include installers, possible repeat downloads, and large or older files, with reasons to review them. Suggestions do not mean a file is unnecessary. Trayage 1.1 groups likely duplicates by normalized filename and size, then compares their contents locally with SHA-256 when content comparison is enabled. This is on by default in both editions and can be turned off in Review Settings. An unavailable comparison is not a verified match. This is not a whole-disk or exhaustive duplicate search. Matching contents does not mean a copy is unnecessary. Current versions for each edition are listed below.
 
-You select files and confirm before Trayage moves them to Trash. Moving to Trash is not permanent deletion. Trayage does not empty the Trash.
+You select files and confirm before Trayage moves them to Trash. Moving to Trash is not permanent deletion. Trayage does not empty the Trash. Space from those files becomes available after you empty Trash yourself. Displayed file sizes and optional folder-size measurements are not guarantees of disk space recovered. Trayage does not clean System Data or scan the entire disk.
 
 File review is free. An optional ${site.pricing.trialDays}-day cleanup trial has no automatic charge; Apple trial eligibility applies to the App Store edition.
 
@@ -45,9 +44,9 @@ ${link('Refund policy', 'refunds/', 'Direct purchase policy and Apple-managed re
 
 ## Workflows
 
-${link('Trayage for freelancers', 'for-freelancers/', 'Review client downloads while keeping project files under your control.')}
-${link('Trayage for students', 'for-students/', 'A course-file review routine for a Mac Downloads folder.')}
-${link('Trayage for Mac developers', 'for-developers/', 'Review Mac installers and possible repeat downloads, with version and offline checks.')}
+${link('Trayage for freelancers', 'for-freelancers/', 'Review large client exports, ZIP archives, and installers taking up Mac storage.')}
+${link('Trayage for students', 'for-students/', 'Review lecture recordings and downloads taking up MacBook storage while keeping required coursework.')}
+${link('Trayage for Mac developers', 'for-developers/', 'Review large SDK archives and Mac installers, with version, offline, and storage checks.')}
 
 ## Help and product status
 
@@ -62,7 +61,7 @@ ${guides.map(page => link(page.data.title, page.data.path, page.data.description
 
 ## Optional
 
-${link('Blog', 'blog/', 'Published cleanup guides and product news.')}
+${link('Blog', 'blog/', 'Published Mac storage and Downloads cleanup guides, plus product news.')}
 ${link('About Trayage', 'about/', 'Developer and editorial background.')}
 `;
 }

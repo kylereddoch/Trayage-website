@@ -9,12 +9,16 @@ for (const base of ['http://127.0.0.1:4175/','http://127.0.0.1:4176/Trayage-webs
  test(`Redesign at ${base}: discovery, comparison and visible FAQ stay readable without JavaScript`,async({browser})=>{
   const ctx=await browser.newContext({javaScriptEnabled:false});const page=await ctx.newPage();
   await page.goto(base);
-  await expect(page.locator('h1')).toHaveText('Give Downloads a second look.');
-  await expect(page.locator('.hero-description')).toContainText('Find downloads you no longer need.');
+  await expect(page).toHaveTitle('Trayage — Free Up Mac Space, Starting with Downloads');
+  await expect(page.locator('h1')).toHaveText('Free up space on your Mac. Start with Downloads.');
+  await expect(page.locator('.hero-description')).toContainText('storage you need');
+  await expect(page.locator('.storage-overview')).toContainText('MacBook storage');
+  await expect(page.locator('.storage-example')).toContainText('2.4 GB');
+  await expect(page.locator('.storage-note')).toContainText('after you empty Trash yourself');
   await expect(page.locator('.home-post')).toHaveCount(3);
   await expect(page.locator('.home-posts')).toContainText('Guides');
   await expect(page.locator('.home-posts')).toContainText('Product news');
-  await expect(page.locator('.home-faq-list summary')).toHaveCount(3);
+  await expect(page.locator('.home-faq-list summary')).toHaveCount(6);
   await expect(page.locator('.home-faq-list')).toContainText('macOS Storage or Finder may be enough');
   await expect(page.locator('.home-faq-list')).toContainText('no automatic charge');
   await expect(page.locator('.home-faq-list')).toContainText('confirm before they move to Trash');
@@ -41,11 +45,15 @@ for (const base of ['http://127.0.0.1:4175/','http://127.0.0.1:4176/Trayage-webs
 }
 test('Homepage excludes unpublished posts and keeps category variety from the collection',()=>{
  const post=(title,category,date,extra={})=>({data:{title,category,path:`blog/${title}/`,description:'Description',...extra},date:new Date(date)});
- const posts=[post('hidden','Guides','2026-10-12',{draft:true}),post('unindexed','Guides','2026-10-11',{noindex:true}),post('newest','Guides','2026-10-10'),post('second','Guides','2026-10-09'),post('third','Guides','2026-10-08'),post('news','Product news','2026-10-07')];
+ const storageGuide=post('free-up-space-on-mac','Guides','2026-12-15',{draft:true});
+ const posts=[storageGuide,post('hidden','Guides','2026-10-12',{draft:true}),post('unindexed','Guides','2026-10-11',{noindex:true}),post('newest','Guides','2026-10-10'),post('second','Guides','2026-10-09'),post('third','Guides','2026-10-08'),post('news','Product news','2026-10-07')];
  expect(publicPosts(posts).map(p=>p.data.title)).toEqual(['newest','second','third','news']);
  const html=home('/',site,releases,{posts});
  expect(html).not.toContain('blog/hidden/');expect(html).not.toContain('blog/unindexed/');
  expect(html).toContain('blog/newest/');expect(html).toContain('blog/second/');expect(html).toContain('blog/news/');
+ expect(html).not.toContain('blog/free-up-space-on-mac/');
+ storageGuide.data.draft=false;
+ expect(home('/preview/',site,releases,{posts})).toContain('class="text-link storage-guide-link" href="/preview/blog/free-up-space-on-mac/"');
 });
 test('Copy-link control reports success and failure without navigating or posting',async({page})=>{
  await page.goto('http://127.0.0.1:4175/blog/your-first-trayage-review/');

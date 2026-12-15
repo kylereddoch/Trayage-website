@@ -1,14 +1,16 @@
 ---
 title: Can you delete DMG files after installing a Mac app?
 seoTitle: Can You Delete DMG Files on Mac? — Trayage
-description: Usually, yes—after checking the installed app works without the disk image. Here is what to verify, what to keep, and how to remove the file.
+description: Usually, yes—after checking the installed app works without the disk image. Learn when removing a DMG frees Mac storage and which installers to keep.
 date: 2026-10-06
-updated: 2026-10-07
+updated: 2026-12-15
 articleImage: assets/blog/dmg-installation.svg
 ---
 **You can usually delete a downloaded DMG after the app has been installed successfully.** First, check that you are opening an installed copy of the app and that the disk image does not hold anything else you need.
 
 A `.dmg` file is a disk image. Opening it mounts a volume that can contain an app, an installer, or other files. The downloaded DMG, its mounted volume, and an app copied into Applications are distinct things.
+
+If your MacBook is running low on storage, finished installers are worth checking. Removing an installer you no longer need can help make room while keeping the installed app.
 
 <figure>
   <img src="{{ base }}assets/blog/dmg-installation.svg" width="1200" height="630" alt="A DMG in Downloads and the installed app in Applications are separate items. Finish installation, eject the image, then open the installed app." decoding="async">
@@ -39,6 +41,8 @@ If you moved the wrong file and it remains in Trash, select it there and choose 
 
 ## When it makes sense to keep a DMG
 
+Before focusing on space, decide whether you will need the disk image again.
+
 Some disk images are worth keeping. Examples include:
 
 - **An installer you may need offline.** Store it in a clearly named archive rather than leaving it mixed into Downloads.
@@ -47,6 +51,16 @@ Some disk images are worth keeping. Examples include:
 - **An installation you have not verified.** Resolve missing files, failed setup steps, or unexpected behavior first.
 
 The extension tells you the file format. What is inside—and whether you need it—is what determines whether you should keep it.
+
+## When deleting a DMG frees storage space
+
+Ejecting a disk image leaves the downloaded file on your Mac. Moving that file to Trash also keeps it on the disk until Trash is emptied. Review its contents before emptying it yourself; Trayage does not do that step.
+
+A large installer can be a useful cleanup candidate, but its displayed size is not a guarantee of the exact space recovered. Check macOS Storage afterward rather than adding up file sizes. Apple explains the Trash step in its [guide to freeing Mac storage](https://support.apple.com/en-us/102624).
+
+{% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
+For help finding the cause of a nearly full disk, start with [how to free up space on your Mac]({{ base }}{{ storagePost.data.path }}).
+{% endif %}{% endfor %}
 
 ## How Trayage helps you spot old installers
 

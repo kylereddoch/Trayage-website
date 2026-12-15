@@ -1,8 +1,9 @@
 ---
-title: "Review Large Downloads Without Mistaking Size for Junk"
-seoTitle: "Review Large Downloads on Mac Without Deleting Useful Files"
-description: "Use Finder and Trayage to inspect large archives, media exports, and installers, then decide what to keep before anything moves to Trash."
+title: "Find Large Files in Mac Downloads and Review What to Remove"
+seoTitle: "Find Large Files in Mac Downloads Before Cleanup — Trayage"
+description: "Running low on Mac storage? Find large downloads in Finder and Trayage, check their sizes, and decide what you can remove to make room."
 date: 2026-11-11
+updated: 2026-12-15
 category: Guides
 draft: false
 articleImage: assets/blog/large-downloads/large-review-light.png
@@ -13,7 +14,9 @@ articleImage: assets/blog/large-downloads/large-review-light.png
 <figcaption>Trayage's native review interface with synthetic sample files. A size match is a reason to inspect a file; nothing here is selected for cleanup.</figcaption>
 </figure>
 
-**The largest file in Downloads is not necessarily the file you should delete first.** It might be a video export, a project archive, an installer you still need, or something that would be difficult to replace.
+**To find large files in your Mac's Downloads folder, open it in Finder and sort List view by Size.** When you need more storage space, a few large downloads can be a useful place to start. Review what each file is before choosing what to remove.
+
+The largest file is not necessarily disposable. It might be a video export, a project archive, an installer you still need, or something that would be difficult to replace.
 
 A size column helps you find the files taking up the most room. It cannot tell you which ones have finished their job. Start by finding a few large downloads, then work out why each one is there before deciding what should happen to it.
 
@@ -30,7 +33,9 @@ Open **Downloads** in Finder and switch to **List view**. If the **Size** column
 
 Start with a handful of files you can identify. Downloaded archives, media exports, and disk images often deserve a look, but each may have a good reason to stay.
 
-Treat the displayed size as a file-size measurement, not a promise of exactly how much disk space cleanup will recover. Storage allocation can differ, and moving a file to Trash does not immediately free its space.
+A 2.4 GB archive, like the sample above, takes priority over a small PDF when you are checking what occupies Downloads. Its size helps set the order of review; you still need to decide whether that copy can go.
+
+Treat the displayed size as a file-size measurement, not a promise of exactly how much disk space cleanup will recover. Storage allocation can differ, and moving a file to Trash does not immediately free its space. Review Trash before emptying it yourself.
 
 ## Ask what you would lose if the file disappeared
 
@@ -85,6 +90,10 @@ When cleanup is available and you are ready to remove a file, check only the ite
 Trayage moves confirmed files to macOS Trash. **It does not empty Trash.** If you moved the wrong file and it is still there, use Finder's **Put Back** command when available. Keep a separate backup of important work and review Trash before emptying it yourself.
 
 There is no need to select every result. Leaving an uncertain archive alone is a useful outcome.
+
+{% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
+If the disk is still nearly full, use the [Mac storage guide]({{ base }}{{ storagePost.data.path }}) to check other storage categories and understand why available space can differ from file-size totals.
+{% endif %}{% endfor %}
 
 ## Return after the next big download
 

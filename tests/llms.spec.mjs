@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import render, { data } from '../src/llms.11ty.js';
+import { publishedPosts } from './helpers/blog-posts.mjs';
 
 test('LLM index follows release data and excludes draft and private guides', async () => {
   const site = JSON.parse(await readFile('src/_data/site.json', 'utf8'));
@@ -31,6 +32,11 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
     expect(response.headers()['content-type']).toContain('text/plain');
     const text = await response.text();
     expect(text).toMatch(/^# Trayage\n/);
+    const guidesSection = text.split('## Guides\n')[1].split('## Optional\n')[0];
+    const guideLinks = [...guidesSection.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => match[1]);
+    const guides = publishedPosts.filter(post => post.category === 'Guides');
+    expect([...guideLinks].sort()).toEqual(guides.map(post => `https://trayage.app${base}${post.path}`).sort());
+    expect(guideLinks[0]).toBe(`https://trayage.app${base}${guides.find(post => post.featured).path}`);
     const sitemap = await (await request.get(`${host}${base}sitemap.xml`)).text();
     for (const [, url] of text.matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
       expect(sitemap).toContain(`<loc>${url}</loc>`);

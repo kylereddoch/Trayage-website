@@ -830,3 +830,45 @@
 .audience-discovery nav a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 15px; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; }
 .audience-discovery nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 760px) { .audience-discovery { grid-template-columns: 1fr; gap: 16px; padding-block: 40px; } }
+
+/* Connect the storage benefit to a concrete file review. */
+@layer redesign {
+  .storage-hero h1 { font-size: clamp(2.6rem, 3.65vw, 3.3rem); }
+  .storage-hero h1 > span, .storage-hero h1 > em { display: block; }
+  .storage-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 56px; padding-block: 28px 52px; }
+  .storage-intro .eyebrow { color: var(--orange); margin-bottom: 16px; }
+  .storage-intro h2 { max-width: 18ch; font-size: clamp(1.9rem, 3vw, 2.65rem); line-height: 1.14; }
+  .storage-intro > p:not(.eyebrow) { color: var(--muted); margin-top: 18px; max-width: 48ch; }
+  .storage-guide-link { margin-top: 20px; font-size: .94rem; }
+  .storage-example { align-self: center; min-width: 0; padding: 24px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px; }
+  .storage-example .eyebrow { color: var(--muted); font-size: .68rem; }
+  .storage-example-size { display: flex; align-items: baseline; gap: 14px; margin-block: 12px 18px; }
+  .storage-example-size strong { font-size: 2.3rem; font-weight: 650; line-height: 1.1; letter-spacing: -.04em; color: var(--orange); }
+  .storage-example-size span { color: var(--muted); font-size: .875rem; }
+  .storage-example img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .storage-example figcaption { color: var(--muted); font-size: .82rem; line-height: 1.6; margin-top: 14px; text-align: left; }
+  .storage-example figcaption a { color: var(--ink); text-underline-offset: .2em; }
+  .storage-guides { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .storage-guides a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 6px 12px; border-block: 1px solid var(--line); padding-block: 18px; text-decoration: none; }
+  .storage-guides a > span { font-weight: 600; }
+  .storage-guides a:hover > span { text-decoration: underline; text-underline-offset: .2em; }
+  .storage-guides small { grid-column: 1 / -1; font-size: .875rem; color: var(--muted); }
+  .storage-note { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; line-height: 1.7; max-width: 100ch; }
+  .storage-file-checks { margin-block: 24px; }
+  .storage-file-checks table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .storage-file-checks th, .storage-file-checks td { padding: 16px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: normal; line-height: 1.6; }
+  .storage-file-checks th:first-child, .storage-file-checks td:first-child { width: 28%; padding-right: 20px; font-weight: 600; }
+  @media (max-width: 600px) {
+    .storage-file-checks { font-size: 1rem; }
+    .storage-file-checks th:first-child, .storage-file-checks td:first-child { width: 34%; padding-right: 16px; }
+  }
+  @media (max-width: 960px) { .storage-overview { gap: 24px 32px; } }
+  @media (max-width: 700px) {
+    .storage-hero h1 { font-size: clamp(2.4rem, 7.7vw, 3.3rem); }
+    .storage-overview { grid-template-columns: 1fr; padding-block: 16px 36px; }
+    .storage-intro h2 { max-width: 22ch; }
+    .storage-example { padding: 20px; }
+    .storage-guides { grid-template-columns: 1fr; gap: 0; }
+    .storage-guides a + a { border-top: 0; }
+  }
+}

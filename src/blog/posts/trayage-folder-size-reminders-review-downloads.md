@@ -3,6 +3,7 @@ title: "Use Folder-Size Reminders to Review Downloads"
 seoTitle: "Trayage Folder-Size Reminders: Review Mac Downloads"
 description: "Set a folder-size reminder in Trayage, choose a useful threshold, and review Downloads when it grows. You confirm anything moved to Trash."
 date: 2026-11-25
+updated: 2026-12-15
 category: Guides
 draft: false
 articleImage: assets/blog/folder-size-reminders/folder-size-reminders-header.png
@@ -13,6 +14,12 @@ articleImage: assets/blog/folder-size-reminders/folder-size-reminders-header.png
 </figure>
 
 Downloads can grow quietly. A few installers, a project handoff and a video export arrive during a busy week, and the folder becomes something you mean to check later.
+
+A reminder threshold in GB can help you notice that growth before your next large download. It measures the chosen folder, rather than the free space remaining on your Mac's disk.
+
+{% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
+If your Mac is already low on storage, start with the [Mac storage guide]({{ base }}{{ storagePost.data.path }}) to identify what's using the space.
+{% endif %}{% endfor %}
 
 Trayage's optional folder-size reminders give you a useful moment to return. You choose a size threshold, and Trayage can send a notification when the folder is at or above it while the app is running. You can then open a review and decide what still belongs there.
 

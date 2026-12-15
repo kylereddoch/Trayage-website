@@ -3,19 +3,24 @@ title: How to clean up your Mac’s Downloads folder without losing important fi
 seoTitle: How to Clean Up Your Mac Downloads Folder — Trayage
 description: A practical routine for reviewing Downloads, keeping important files, and checking old installers before moving anything to Trash.
 date: 2026-10-06
-updated: 2026-11-09
+updated: 2026-12-15
 articleImage: assets/media/trayage-review-light.png
-featured: true
 ---
 Downloads is a convenient landing place. A receipt, an installer, a PDF someone sent you: they all arrive in the same folder, even though they matter for very different reasons.
 
 The tricky part of cleaning it up is deciding what still matters. Start with a small batch, give important files a permanent home, and leave uncertain items alone until you can check them.
+
+{% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
+If you arrived here because your Mac's storage is nearly full, [check what's using the space first]({{ base }}{{ storagePost.data.path }}). Downloads may be a useful place to start, but another category could be using most of the disk.
+{% endif %}{% endfor %}
 
 ## Start with the files you want to keep
 
 Before removing anything, look for files you would have trouble replacing: personal records, work you have edited, purchased downloads, or documents that no longer exist at their original link. Keep a current backup of anything important.
 
 Move those files into a folder you already use, such as a project folder or a clearly named folder in Documents. You do not need an elaborate filing system. A receipt is easier to find in “Home repairs” than among fifty unrelated downloads.
+
+Moving files between folders on the same disk organizes them without freeing that disk's storage. To make room, you need to remove copies you no longer need or move files to another storage device after verifying the destination.
 
 If a file belongs to an active project or another app expects it in its current location, check that workflow before moving it.
 
