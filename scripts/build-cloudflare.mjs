@@ -1,10 +1,12 @@
-import { mkdir, copyFile, readdir, stat } from 'node:fs/promises';
+import { mkdir, copyFile, readdir, stat, readFile } from 'node:fs/promises';
 import { resolve, join, relative } from 'node:path';
 import { bindings } from 'cf/config';
 import { cleanBuildOutputDir, writeAssets, writeRootConfig, writeWorkerConfig, getWorkerBundleDir, readBuildOutput } from '@cloudflare/build-output-utils';
 import config from '../cloudflare.config.ts';
 
 const root = resolve('.');
+const buildInfo = JSON.parse(await readFile(resolve('dist/build-info.json'), 'utf8'));
+if (buildInfo.releasePreview) throw new Error('Local release previews cannot be packaged for publication. Run a production build first.');
 let files = 0;
 const mediaSizes = {};
 async function checkAssets(directory) {

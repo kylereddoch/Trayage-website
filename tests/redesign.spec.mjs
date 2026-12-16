@@ -18,7 +18,10 @@ for (const base of ['http://127.0.0.1:4175/','http://127.0.0.1:4176/Trayage-webs
   await expect(page.locator('.home-post')).toHaveCount(3);
   await expect(page.locator('.home-posts')).toContainText('Guides');
   await expect(page.locator('.home-posts')).toContainText('Product news');
-  await expect(page.locator('.home-faq-list summary')).toHaveCount(6);
+  await expect(page.locator('.home-faq-list summary')).toHaveCount(7);
+  await expect(page.locator('.home-faq-list summary')).toContainText(['Can Trayage remind me to review Downloads?']);
+  await expect(page.locator('.home-faq-list')).toContainText('In direct edition 1.1.4');
+  await expect(page.locator('.home-faq-list')).toContainText('They run while Trayage is open');
   await expect(page.locator('.home-faq-list')).toContainText('macOS Storage or Finder may be enough');
   await expect(page.locator('.home-faq-list')).toContainText('no automatic charge');
   await expect(page.locator('.home-faq-list')).toContainText('confirm before they move to Trash');

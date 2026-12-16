@@ -1,6 +1,41 @@
 {
   "entries": [
     {
+      "version": "1.1.4",
+      "build": "15",
+      "title": "A little help, when you need it.",
+      "summary": "Optional review reminders, quiet startup and clearer guidance for making room on your Mac.",
+      "releaseHistory": {
+        "direct": "2026-12-16"
+      },
+      "highlights": [
+        {
+          "title": "Help with disk images",
+          "description": "Open “Can I delete this .dmg?” in Review for a text walkthrough and an offline video example. Finish installation, eject the image and check that the installed app opens. A matching filename is only a clue, and opening help never selects a file for cleanup."
+        },
+        {
+          "title": "Review at your own pace",
+          "description": "Turn on review reminders for every day, every week or every two weeks. Weekly is the default when enabled. Trayage checks for files worth reviewing while it is running, spaces out unanswered reminders and lets you snooze for a week. These are separate from optional folder-size alerts and never clean automatically."
+        },
+        {
+          "title": "Ready when you log in",
+          "description": "Optional Open at Login in General settings starts Trayage quietly in the menu bar, ready for folder checks and any reminders you have enabled. Quitting Trayage stops its checks."
+        },
+        {
+          "title": "A calmer menu",
+          "description": "Quick review keeps its compact layout without a permanent scrollbar. Scrolling still works for larger content and text, and a small reminder control puts snooze and settings within reach."
+        },
+        {
+          "title": "Clearer storage guidance",
+          "description": "Overview starts with making room on your Mac, beginning with Downloads or your selected folder. Cleanup and Help explain that space becomes available after you empty Trash yourself. Displayed file sizes are review estimates, not guaranteed recovered space; Trayage never empties Trash."
+        },
+        {
+          "title": "Your choice to help improve Trayage",
+          "description": "Kyle’s revised note explains how optional usage analytics guides improvements and offers a button to Privacy settings. Opening settings does not opt in. If you deferred the first invitation, you may see one additional invitation after at least 30 days and three distinct foreground Review days. Explicit sharing choices suppress it, and showing it uses up the follow-up."
+        }
+      ]
+    },
+    {
       "version": "1.1.3",
       "build": "14",
       "title": "A smoother Review Cleanup window.",

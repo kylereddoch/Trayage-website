@@ -6,6 +6,32 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Trayage</title>
         <item>
+            <title>1.1.4</title>
+            <pubDate>Wed, 16 Dec 2026 10:44:53 -0600</pubDate>
+            <link>https://trayage.app/download/</link>
+            <sparkle:fullReleaseNotesLink>https://trayage.app/changelog/</sparkle:fullReleaseNotesLink>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.1.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Trayage 1.1.4</title></head>
+<body>
+<h1>Trayage 1.1.4</h1>
+<p>A little more help with Downloads, and gentle reminders when there is something worth reviewing.</p>
+<ul>
+<li>Open disk-image help in Review for a short walkthrough and an offline video example. You still decide what moves to Trash.</li>
+<li>Choose optional daily, weekly, or every-two-weeks review reminders. Trayage checks while it is running, gives you more time between unanswered reminders, and lets you snooze for a week.</li>
+<li>Turn on Open at Login in General settings to keep Trayage available, starting quietly in the menu bar.</li>
+<li>Enjoy a cleaner Quick review menu without a permanent scrollbar. Scrolling still works when content needs more room.</li>
+<li>See clearer storage guidance. Space becomes available after you empty Trash yourself; displayed file sizes are not guaranteed savings. Trayage never empties Trash.</li>
+<li>Read Kyle’s updated note about optional usage analytics. If you skipped the first invitation, you may receive one gentle follow-up later. Sharing stays off until you choose it.</li>
+</ul>
+<p>Your existing settings and license are preserved. File review stays on your Mac, and you choose what moves to Trash.</p>
+</body></html>
+]]></description>
+            <enclosure url="https://github.com/kylereddoch/Trayage-website/releases/download/v1.1.4-15/Trayage-1.1.4-15-universal.dmg" length="10429244" type="application/octet-stream" sparkle:edSignature="2JFOZ1g2xWOPEG1U0u7y3G4R7+Ef7CyxjpltLRhzml3AtPlSUSA4OHDCUGBuCwQVIFLK30YXAG24P5c9GUc7Bg=="/>
+        </item>
+        <item>
             <title>1.1.3</title>
             <pubDate>Tue, 24 Nov 2026 14:54:53 -0600</pubDate>
             <link>https://trayage.app/download/</link>
@@ -45,28 +71,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://github.com/kylereddoch/Trayage-website/releases/download/v1.1.1-10/Trayage-1.1.1-10-universal.dmg" length="8155631" type="application/octet-stream" sparkle:edSignature="dhwX7GJk8LlfK59m6wfoITKGZcBeFDeTC1ggnMUm0uR+E0flgJTtpwJIQvDaSZiXuSLmA/WqPYypKK+g4oesDg=="/>
         </item>
-        <item>
-            <title>1.1</title>
-            <pubDate>Wed, 14 Oct 2026 18:25:00 -0500</pubDate>
-            <link>https://trayage.app/download/</link>
-            <sparkle:fullReleaseNotesLink>https://trayage.app/changelog/</sparkle:fullReleaseNotesLink>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Trayage 1.1 (9)</h2>
-<p>Trayage now costs US$9.99 once. The seven-day trial and free file review remain available.</p>
-<ul>
-  <li>The direct Buy action opens the updated $9.99 Stripe checkout.</li>
-  <li>Existing direct licenses and local settings continue to work.</li>
-  <li>Trayage 1.1 adds a redesigned overview, Glance and Quick review menu choices, smart filters, and local duplicate checks.</li>
-</ul>
-<p>This direct-download edition supports macOS 14 or later on Apple silicon and Intel Macs. Apple purchases remain separate from direct licenses. Trayage only moves files to Trash after you select and confirm them; it never empties Trash.</p>
-]]></description>
-            <enclosure url="https://github.com/kylereddoch/Trayage-website/releases/download/v1.1-9/Trayage-1.1-9-universal.dmg" length="7921315" type="application/octet-stream" sparkle:edSignature="t9dNkzBiexI2/D9XRMi1ywBnXKJcBiHIrsy/awJvP2QVjYLyEq4AUUEWvNQ0McriMGC5JB/Pokv9kc2LSSV0Ag=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: plUn2RkSaKk+2SEOtOuYNzDY73q/athv26VQlZCUx65lcyBz6aC/KQiDxP7J7Wj2QHi5/4BdQWox1/pyydTcCg==
-length: 4614
+edSignature: tJp+eDyXgjOQ8J8O5628QiH90yc7hE2FVOd1iLbJAZGbluZuWCxOv+CZ+MZSwuVffzVdIwWva7liahGtoe4gAw==
+length: 5276
 -->

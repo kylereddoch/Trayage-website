@@ -47,6 +47,18 @@ test('direct and Apple can launch independently, and shared CTAs follow availabi
   expect(purchased).toContain(site.links.oneTime);
 });
 
+test('an App Store submission keeps the released download version and does not announce availability', () => {
+  const submitted = {...appStore, updateStatus:'submitted-for-review', pendingVersion:'99.0'};
+  const channels = {...releases, appStore:submitted};
+  const page = download({base:'/', site:readySite, releases:channels});
+  expect(page).toContain(`v${appStore.version} available now`);
+  expect(page).toContain('Version 99.0 has been submitted to Apple for review.');
+  expect(page).not.toContain('v99.0 available now');
+  expect(entryReleases({version:'99.0', releaseHistory:{}}, channels)).toEqual({});
+  const released = download({base:'/', site:readySite, releases:{...channels, appStore:{...submitted, version:'99.0'}}});
+  expect(released).not.toContain('has been submitted to Apple for review');
+});
+
 test('release switches fail closed with missing or unsafe metadata', () => {
   expect(()=>validateReleases({...preparing,direct},{...site,releaseReady:false})).toThrow(/approved website/);
   for(const change of [{url:''},{url:'http://downloads.test/app.zip'},{notarized:false},{version:''},{verifiedAt:''},{format:''},{size:''},{sizeBytes:0},{sizeBytes:null},{sha256:''},{sha256:'invalid'}]) {
