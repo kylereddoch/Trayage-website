@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { contentDate } from '../src/_lib/content-index.js';
 import { publishedPosts } from './helpers/blog-posts.mjs';
 
-const datedPages = await Promise.all(['index', 'blog/index', 'blog/guides', 'freelancers', 'students', 'developers', 'compare'].map(async name => (await import(`../src/${name}.11ty.js`)).data));
+const datedPages = await Promise.all(['index', 'blog/index', 'blog/guides', 'freelancers', 'students', 'developers', 'compare', 'download', 'changelog', 'support', 'media-kit'].map(async name => (await import(`../src/${name}.11ty.js`)).data));
 
 for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
   test(`Search structure at ${base}: visible facts, author, categories, dates, and images agree`, async ({ browser, request }) => {
@@ -15,6 +15,7 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
       // Inspect server-rendered content without waiting for external badge images.
       await page.goto(`${host}support/`, {waitUntil: 'domcontentloaded'});
       const faq = (await graph()).find(node => Array.isArray(node['@type']) && node['@type'].includes('FAQPage'));
+      await expect(page.getByRole('link', {name:'folder-size reminder', exact:true, includeHidden:true})).toHaveAttribute('href', base + 'blog/trayage-folder-size-reminders-review-downloads/');
       const questions = await page.locator('.faq-list details').evaluateAll(nodes => nodes.map(node => ({ question: node.querySelector('summary').childNodes[0].textContent, answer: node.querySelector('.faq-answer').textContent.trim() })));
       expect(faq.mainEntity.map(q => q.name)).toEqual(questions.map(q => q.question));
       for (const [i, q] of faq.mainEntity.entries()) {

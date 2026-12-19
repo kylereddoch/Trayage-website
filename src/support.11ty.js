@@ -5,12 +5,13 @@ export const data = {
   "permalink": "/support/index.html",
   "path": "support/",
   "title": "Support",
-  "seoTitle": "Support, Trials & License Help — Trayage for Mac",
-  "description": "Get RelayByte support from Kyle Reddoch for your Trayage trial, one-time purchase, license, and devices.",
+  "seoTitle": "Mac Compatibility, Reminders & License Help — Trayage",
+  "description": "Check Mac compatibility, set a Downloads size alert, learn how duplicate checks work or get help with your Trayage trial, license and devices.",
   "kind": "",
   "tags": [
     "sitePages"
   ],
+  "updated": "2026-12-18",
   "order": 1
 };
 

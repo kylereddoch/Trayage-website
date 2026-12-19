@@ -1,14 +1,14 @@
 ---
 title: How to clean up your Mac’s Downloads folder without losing important files
 seoTitle: How to Clean Up Your Mac Downloads Folder — Trayage
-description: A practical routine for reviewing Downloads, keeping important files, and checking old installers before moving anything to Trash.
+description: Start in Finder, sort Downloads by size and save important files first. Review old installers and repeat downloads free with Trayage before you confirm cleanup.
 date: 2026-10-06
-updated: 2026-12-15
-articleImage: assets/media/trayage-review-light.png
+updated: 2026-12-18
+articleImage: assets/brand-violet/overview-light.png
 ---
-Downloads is a convenient landing place. A receipt, an installer, a PDF someone sent you: they all arrive in the same folder, even though they matter for very different reasons.
+Open Downloads in Finder, switch to List view and sort by size. Move important documents into their project folders first. Then check a few large installers or repeat downloads and move only the copies you know you no longer need to Trash.
 
-The tricky part of cleaning it up is deciding what still matters. Start with a small batch, give important files a permanent home, and leave uncertain items alone until you can check them.
+Finder may be all you need for a quick pass. If you want suggestions with a reason for each file, Trayage lets you review them free and confirm what goes to Trash. If you want new files sorted automatically, [compare review apps and folder rules]({{ base }}compare/#downloads).
 
 {% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
 If you arrived here because your Mac's storage is nearly full, [check what's using the space first]({{ base }}{{ storagePost.data.path }}). Downloads may be a useful place to start, but another category could be using most of the disk.
@@ -50,11 +50,11 @@ For possible duplicates, do more than compare the names. “Invoice.pdf” and �
 Trayage brings several of those review signals into one place. Choose Downloads, or another folder, and look through installers, likely duplicates, and old or large files. The current scanner reviews top-level files in the selected folder; it does not recursively review every subfolder.
 
 <figure>
-  <img src="{{ base }}assets/media/trayage-review-light.png" alt="Trayage’s review window with sample files grouped for inspection." width="2560" height="1600" loading="lazy" decoding="async">
-  <figcaption>Trayage’s prerelease Mac App Store review window, shown with sample files. Suggestions are starting points for your own review.</figcaption>
+  <img src="{{ base }}assets/brand-violet/overview-light.png" alt="Trayage’s Downloads overview with sample disk images, possible duplicates and older files." width="2560" height="1600" loading="lazy" decoding="async">
+  <figcaption>Trayage 1.1 groups sample downloads by reason for review. You decide which files to keep.</figcaption>
 </figure>
 
-Select a file to inspect its details, and reveal it in Finder when you need a closer look. Trayage 1.1 uses normalized filenames and file sizes to find likely duplicates, then compares their contents locally with SHA-256 when content comparison is enabled. It is on by default and can be changed in Review Settings. Check the comparison result and decide whether you need each copy. Its installer check looks for a similarly named app in Applications; you still need to verify that installation yourself.
+Select a file to inspect its details, and reveal it in Finder when you need a closer look. Trayage 1.1 uses normalized filenames and file sizes to find likely duplicates, then compares their contents locally with SHA-256 when content comparison is enabled. It is on by default and can be changed in Review Settings. Check the comparison result and decide whether you need each copy. For DMGs only, Trayage looks for a similarly named app in Applications. Check that the installed app works before removing the disk image.
 
 When you have chosen what to remove, review the selection and confirm the move to Trash. File analysis happens locally, and Trayage never empties the Trash. The [privacy page]({{ base }}privacy/) explains licensing and other service connections separately.
 
@@ -66,6 +66,6 @@ Leave Trash unemptied until you have checked that you kept everything you need. 
 
 ## Make the next cleanup smaller
 
-After this first pass, try a short weekly review. File away what you want to keep, check installers you have finished using, and revisit a few uncertain items.
+After this first pass, try a short weekly review or [get a reminder when Downloads reaches a size you choose]({{ base }}blog/trayage-folder-size-reminders-review-downloads/). File away what you want to keep, check installers you have finished using, and revisit a few uncertain items.
 
 There is no prize for reaching an empty Downloads folder. A useful stopping point is knowing where your important files are and understanding what you have chosen to remove.

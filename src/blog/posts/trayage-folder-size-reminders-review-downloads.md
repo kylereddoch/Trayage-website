@@ -1,29 +1,25 @@
 ---
-title: "Use Folder-Size Reminders to Review Downloads"
-seoTitle: "Trayage Folder-Size Reminders: Review Mac Downloads"
-description: "Set a folder-size reminder in Trayage, choose a useful threshold, and review Downloads when it grows. You confirm anything moved to Trash."
+title: "Get a Mac alert when Downloads reaches 10 GB"
+seoTitle: "Get a Mac Alert When Downloads Reaches 10 GB | Trayage"
+description: Set a 10 GB alert for Downloads or choose your own limit. Learn how to include subfolders, allow notifications and check the folder size in Trayage.
 date: 2026-11-25
-updated: 2026-12-15
+updated: 2026-12-18
 category: Guides
 draft: false
 articleImage: assets/blog/folder-size-reminders/folder-size-reminders-header.png
 ---
 
+Trayage can notify you when your Mac’s Downloads folder reaches 10 GB, or another size you choose. Select Downloads, open **Settings → Review → Reminders**, turn on **Notify me when this folder reaches my threshold**, and enter **10** in **Remind me at**.
+
+Keep Trayage running and allow notifications in macOS. The reminder measures the folder total in GB. It never selects files or moves them to Trash.
+
 <figure>
 <img src="{{ base }}assets/blog/folder-size-reminders/folder-size-reminders-header.png" alt="A deep violet folder holding paper sheets beside a small brass reminder bell on a dark background." width="1659" height="948" loading="eager" fetchpriority="high" decoding="async">
 </figure>
 
-Downloads can grow quietly. A few installers, a project handoff and a video export arrive during a busy week, and the folder becomes something you mean to check later.
-
-A reminder threshold in GB can help you notice that growth before your next large download. It measures the chosen folder, rather than the free space remaining on your Mac's disk.
-
 {% for storagePost in collections.posts %}{% if storagePost.data.path == "blog/free-up-space-on-mac/" and not storagePost.data.noindex %}
 If your Mac is already low on storage, start with the [Mac storage guide]({{ base }}{{ storagePost.data.path }}) to identify what's using the space.
 {% endif %}{% endfor %}
-
-Trayage's optional folder-size reminders give you a useful moment to return. You choose a size threshold, and Trayage can send a notification when the folder is at or above it while the app is running. You can then open a review and decide what still belongs there.
-
-**A reminder never selects files or moves anything to Trash.** It is an invitation to look at the folder.
 
 ## Choose a threshold you would act on
 

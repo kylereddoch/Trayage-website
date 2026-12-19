@@ -8,7 +8,7 @@ export const data = {
   "title": "Trayage — Free Up Mac Space, Starting with Downloads",
   "seoTitle": "Trayage — Free Up Mac Space, Starting with Downloads",
   "description": appDescription,
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "kind": "",
   "tags": [
     "sitePages"

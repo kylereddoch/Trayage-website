@@ -1,17 +1,21 @@
 ---
 title: Are those files really duplicates? What to check before deleting
 seoTitle: How to Check Duplicate Files on Mac Before Deleting — Trayage
-description: Learn how to review possible duplicate files on your Mac, compare more than filenames and sizes, and choose which copies to keep before moving files to Trash.
+description: Compare file contents before deleting repeat downloads. See how Trayage checks likely duplicates locally by default and why a renamed copy can be missed.
 date: 2026-10-07
-updated: 2026-11-09
+updated: 2026-12-18
 category: Guides
-articleImage: assets/media/trayage-review-light.png
+articleImage: assets/brand-violet/overview-light.png
 ---
 **Similar filenames and matching file sizes do not prove that two files contain the same information.** Before deleting a possible duplicate on your Mac, compare its contents, check where each copy is used, and decide which one you want to keep. Leave both alone when you cannot tell.
 
 That matters in Downloads, where `Invoice.pdf`, `Invoice (1).pdf`, and `Invoice-final.pdf` can sit together for months. They might be repeated downloads. They might also be invoices for different orders, or a document you edited after downloading it.
 
-Here is a practical way to review a few candidates without treating every familiar filename as something to remove.
+## Does Trayage compare the contents of duplicate files?
+
+**Yes, Trayage compares file contents locally by default in both the direct and Mac App Store editions.** First, it looks for likely matches by normalized name and file size. Then it compares those candidates on your Mac using SHA-256.
+
+Suppose `Invoice.pdf` and `Invoice (1).pdf` are the same size. If both contain the same invoice data, you’ll see **Matching contents**. If an edit changed the bytes but left the size the same, you’ll see **Different contents**. A copy renamed `Travel receipt.pdf` may never enter that comparison. Check which copy you need before choosing anything to move to Trash.
 
 ## What counts as a duplicate file?
 
@@ -49,15 +53,15 @@ A visual comparison can help you make a practical decision, but it does not prov
 
 Trayage brings likely duplicates, installers, and old or large downloads into a focused review. You can inspect a candidate and reveal it in Finder to take a closer look before selecting anything for cleanup.
 
-**Trayage 1.1 first finds likely duplicates using normalized filenames and file sizes, then compares candidate contents locally with SHA-256.** Content comparison is enabled by default in both the direct and Mac App Store editions. You can turn **Compare likely duplicate contents** off in Review Settings.
+You can turn **Compare likely duplicate contents** off in Review Settings.
 
 Check the comparison result for each candidate. If a file cannot be read, has changed, or is not fully downloaded, Trayage may report that comparison is unavailable; it does not treat that result as a verified match. If comparison is turned off, the suggestions remain filename-and-size clues. Matching contents still does not tell you whether both copies are needed.
 
 This is not an exhaustive duplicate search: the content checks apply within likely filename-and-size groups, so identical files with unrelated names may not be found. Trayage 1.0 did not compare contents; this guide now describes version 1.1.
 
 <figure>
-  <img src="{{ base }}assets/media/trayage-review-light.png" alt="Trayage’s review window showing sample Downloads files and review categories, including likely duplicates." width="2560" height="1600" loading="lazy" decoding="async">
-  <figcaption>An earlier prerelease Mac App Store review window with sample files. Trayage 1.1 also includes the local content checks described above.</figcaption>
+  <img src="{{ base }}assets/brand-violet/overview-light.png" alt="Trayage’s Downloads overview with two files under Possible duplicates." width="2560" height="1600" loading="lazy" decoding="async">
+  <figcaption>Trayage 1.1 shows two sample files under Possible duplicates. Open the group to check the comparison result before choosing a copy.</figcaption>
 </figure>
 
 The scanner reviews top-level files in the folder you choose, rather than recursively searching every subfolder. File analysis happens on your Mac. You choose the files to remove and confirm the move to Trash; Trayage never empties it. The [privacy page]({{ base }}privacy/) explains licensing and other service connections.

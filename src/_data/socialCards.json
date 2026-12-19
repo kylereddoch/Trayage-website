@@ -1,30 +1,30 @@
 {
   "compare": {
     "key": "compare",
-    "category": "WHY TRAYAGE?",
-    "title": "Already have Finder?|See what Trayage adds.",
-    "subtitle": "Flag downloads worth checking, with a reason for each suggestion. Review files free.",
+    "category": "MAC CLEANUP TOOLS",
+    "title": "Which Mac cleanup|tool fits the job?",
+    "subtitle": "Compare Finder, Trayage, DaisyDisk, Hazel, Tidey and CleanMyMac.",
     "art": "review"
   },
   "clean-up-mac-downloads": {
     "key": "clean-up-mac-downloads",
     "category": "MAC FILE GUIDES",
     "title": "How to clean up|your Downloads.",
-    "subtitle": "Keep important files. Review the rest. Start with a small batch.",
+    "subtitle": "Start in Finder. Save important files, then check old installers and repeat downloads.",
     "art": "folder"
   },
   "can-you-delete-dmg-files": {
     "key": "can-you-delete-dmg-files",
     "category": "MAC FILE GUIDES",
     "title": "Can you delete|that DMG file?",
-    "subtitle": "What to check after installing a Mac app.",
+    "subtitle": "When to eject a disk image and what to check before removing a PKG installer.",
     "art": "installer"
   },
   "check-duplicate-files-on-mac": {
     "key": "check-duplicate-files-on-mac",
     "category": "MAC FILE GUIDES",
     "title": "Similar names.|Identical files?",
-    "subtitle": "How to check possible duplicate downloads on your Mac.",
+    "subtitle": "Compare the contents of repeat downloads before you choose which copy to keep.",
     "art": "copies"
   },
   "introducing-trayage": {
@@ -75,5 +75,12 @@
     "title": "Less installer clutter.|More room to build.",
     "subtitle": "Review installers and repeat downloads on your Mac.",
     "art": "audience"
+  },
+  "trayage-folder-size-reminders-review-downloads": {
+    "key": "trayage-folder-size-reminders-review-downloads",
+    "category": "MAC FILE GUIDES",
+    "title": "Get an alert when|Downloads hits 10 GB.",
+    "subtitle": "Choose your own folder-size limit in Trayage. You decide what goes to Trash.",
+    "art": "folder"
   }
 }

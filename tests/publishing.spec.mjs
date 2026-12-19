@@ -113,6 +113,13 @@ test('media ZIP contains the same facts, artwork and screenshots as the page',as
   }
   const facts=strFromU8(archive['Trayage Media Kit/fact-sheet.txt']);
   expect(facts).toContain(press.shortDescription);
+  expect(facts).toBe(await readFile('dist-root/assets/media/fact-sheet.txt', 'utf8'));
+  const media = await readFile('dist-root/media-kit/index.html', 'utf8');
+  for (const note of press.reviewNotes) {
+    expect(facts).toContain(note);
+    expect(media).toContain(note);
+  }
+  expect(media).toContain('assets/brand-violet/trayage-app-icon-256.png');
   expect(facts).toContain(releaseSummary(releases));
   if (channelIsLive(releases,'direct') && !site.checkoutEnabled) expect(facts).toContain('new license purchases are still being finalized');
   expect(facts).toContain('US$9.99 once');

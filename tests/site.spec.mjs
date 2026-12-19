@@ -207,8 +207,19 @@ test('badge clicks keep the moving row stable while keyboard navigation reaches 
   await viewport.evaluate(el => el.addEventListener('click', event => event.preventDefault()));
   await toggle.scrollIntoViewIfNeeded();
   await toggle.hover();
-  await badges.first().click();
-  await expect(badges.first()).toBeFocused();
+  // The first badge may have drifted past the left edge while external images loaded.
+  // Hover pauses the strip. Click a fully visible badge, then tab through every link below.
+  const visibleIndex = await badges.evaluateAll(links => {
+    const viewport = links[0].closest('.launch-viewport').getBoundingClientRect();
+    return links.findIndex(link => {
+      const rect = link.getBoundingClientRect();
+      return rect.width > 0 && rect.left >= viewport.left && rect.right <= viewport.right;
+    });
+  });
+  expect(visibleIndex).toBeGreaterThanOrEqual(0);
+  const clickedBadge = badges.nth(visibleIndex);
+  await clickedBadge.click();
+  await expect(clickedBadge).toBeFocused();
   await expect(viewport).toHaveCSS('overflow-x', 'hidden');
   await expect(badges.first()).toHaveCSS('position', 'absolute');
 

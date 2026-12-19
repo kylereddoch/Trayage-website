@@ -30,6 +30,15 @@ test.describe('scheduled sale', () => {
         }
         await expect(page.locator('[data-regular-price]:visible')).toHaveCount(0);
       }
+      await page.goto(base + 'compare/', {waitUntil: 'domcontentloaded'});
+      const cost = page.locator('.cleanup-option-trayage .cleanup-cost');
+      await expect(cost.locator('[data-sale]')).toHaveText(`US$${promotion.priceUSD} with ${promotion.code}`);
+      await expect(cost.locator('[data-sale]')).toBeVisible();
+      await page.clock.setFixedTime(end);
+      await page.reload({waitUntil: 'domcontentloaded'});
+      await expect(cost.locator('[data-sale]')).toBeHidden();
+      await expect(cost.locator('[data-regular-price]')).toBeVisible();
+      await page.clock.setFixedTime(promotionTime);
       await page.goto(base + 'download/');
       await expect(page.locator(checkout)).toHaveAttribute('href', promotionCheckout(site.links.oneTime));
       await expect(page.locator('[data-analytics-placement="app-store-sale"]')).toHaveAttribute('href', promotion.appleRedeemURL);

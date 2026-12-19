@@ -1,9 +1,9 @@
 ---
 title: Can you delete DMG files after installing a Mac app?
-seoTitle: Can You Delete DMG Files on Mac? — Trayage
-description: Usually, yes—after checking the installed app works without the disk image. Learn when removing a DMG frees Mac storage and which installers to keep.
+seoTitle: Can You Delete DMG and PKG Files on Mac? — Trayage
+description: Check that your Mac app works after you eject the DMG. Learn when to delete the disk image and what to check before removing a PKG installer.
 date: 2026-10-06
-updated: 2026-12-15
+updated: 2026-12-18
 articleImage: assets/blog/dmg-installation.svg
 ---
 **You can usually delete a downloaded DMG after the app has been installed successfully.** First, check that you are opening an installed copy of the app and that the disk image does not hold anything else you need.
@@ -38,6 +38,12 @@ Ejecting unmounts the volume. The downloaded `.dmg` file can still be sitting in
 Once you have verified the app and decided you no longer need the installer, select the DMG in Finder and move it to Trash. That does not remove a separate app you already installed in Applications.
 
 If you moved the wrong file and it remains in Trash, select it there and choose File → Put Back. Review Trash before emptying it. See Apple’s [file deletion and recovery instructions](https://support.apple.com/guide/mac-help/delete-files-and-folders-on-mac-mchlp1093/mac) for details.
+
+## Can I delete a downloaded PKG after installing it?
+
+Usually, yes. For example, if you downloaded a printer driver as a `.pkg`, finish setup and print a test page. If it works and you can get the same installer again, you can move the downloaded package to Trash. Keep a copy if you may need that version to reinstall offline or roll back an update.
+
+Trayage checks for a similarly named app in Applications only for DMG files. A PKG can still appear in your review because of its age or size. Trayage can’t tell you whether the driver works.
 
 ## When it makes sense to keep a DMG
 

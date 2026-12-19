@@ -32,6 +32,10 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
     expect(response.headers()['content-type']).toContain('text/plain');
     const text = await response.text();
     expect(text).toMatch(/^# Trayage\n/);
+    expect(text).toContain('Only DMGs get a check');
+    expect(text).toContain('on by default in both editions');
+    expect(text).toContain('10 GB');
+    expect(text).toContain(`[Media kit](https://trayage.app${base}media-kit/)`);
     const guidesSection = text.split('## Guides\n')[1].split('## Optional\n')[0];
     const guideLinks = [...guidesSection.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => match[1]);
     const guides = publishedPosts.filter(post => post.category === 'Guides');

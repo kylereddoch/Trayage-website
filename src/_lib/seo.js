@@ -1,7 +1,7 @@
 import { channelIsLive } from './releases.js';
 import { breadcrumbItems, listedPosts, contentDate } from './content-index.js';
 
-export const appDescription = 'Find large downloads, old installers, and likely duplicates taking up Mac storage. Review files free with Trayage and choose what moves to Trash.';
+export const appDescription = 'Review large Mac downloads and old installers for free. Trayage checks likely duplicates locally by default. You choose what moves to Trash.';
 
 export const isIndexable = (site, path, noindex = false) => Boolean(site.publicationApproved && site.origin && path !== '404.html' && !noindex);
 export const absoluteURL = (site, base, path = '') => new URL(`${base}${path}`, site.origin).href;
@@ -73,20 +73,22 @@ export function structuredData({ site, releases, base, path, title, description,
       url: home, description: appDescription, applicationCategory: 'UtilitiesApplication',
       operatingSystem: `macOS ${releases.minimumMacOS} or later`,
       image: url('assets/brand-violet/trayage-app-icon-256.png'),
+      screenshot: url('assets/brand-violet/overview-light.png'),
       mainEntityOfPage: { '@id': `${home}#webpage` },
       author: { '@id': publisher['@id'] },
       publisher: { '@id': publisher['@id'] },
       sameAs: [site.links.x, site.links.productHunt].filter(Boolean),
-      featureList: ['Free Downloads folder review', 'Disk image and installer review', 'Likely duplicate candidates by filename and size', 'Local duplicate-content comparison with SHA-256, enabled by default', 'Old and large file review', 'Local file analysis', 'Move selected files to Trash after confirmation']
+      featureList: ['Free Downloads folder review', 'Check DMG names against apps in Applications', 'Likely duplicate candidates by normalized filename and size', 'Local duplicate-content comparison with SHA-256, enabled by default', 'Old and large file review', 'Optional folder-size reminders', 'Local file analysis', 'Move selected files to Trash after confirmation']
     };
     if (channelIsLive(releases, 'direct')) {
       app.softwareVersion = releases.direct.version;
+      app.processorRequirements = releases.direct.architectures.replace(' + ', ' or ');
       app.downloadUrl = releases.direct.url;
       if (site.checkoutEnabled) app.offers = {
         '@type': 'Offer', '@id': `${home}#direct-license`, name: 'Trayage direct license', url: url('download/'), price: site.pricing.oneTimeUSD,
         priceCurrency: 'USD', availability: 'https://schema.org/InStock',
         seller: { '@id': publisher['@id'] },
-        description: `One-time direct license for up to ${site.pricing.directDeviceLimit} Macs, including ${site.pricing.majorVersion}.x updates. Optional ${site.pricing.trialDays}-day trial with no automatic charge.`
+        description: `Free file review. One-time direct license for up to ${site.pricing.directDeviceLimit} active Macs, including ${site.pricing.majorVersion}.x updates. Optional ${site.pricing.trialDays}-day trial with no automatic charge.`
       };
     }
     if (channelIsLive(releases, 'appStore')) {

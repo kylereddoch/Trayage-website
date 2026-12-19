@@ -2,7 +2,9 @@ import { promotionFor, downloadSale, inlinePrice } from './_lib/promotion.js';
 import { escape, icon, arrow } from './layout.mjs';
 import { channelIsLive, hasDownload } from './_lib/releases.js';
 
-export const data = {layout:'base.11ty.js', permalink:'/download/index.html', path:'download/', kind:'download-page', title:'Get Trayage', seoTitle:'Download Trayage for Mac — Trial & One-Time License', description:'Download and purchase options for Trayage on Mac. Review files free, try cleanup for 7 days, and choose a one-time purchase through Apple or directly.', tags:['sitePages'], order:6};
+import releasesData from './_data/releases.json' with { type: 'json' };
+
+export const data = {updated: releasesData.updated, layout:'base.11ty.js', permalink:'/download/index.html', path:'download/', kind:'download-page', title:'Get Trayage', seoTitle:'Download Trayage for Mac — Trial & One-Time License', description:`Download Trayage for macOS ${releasesData.minimumMacOS} or later on ${releasesData.direct.architectures.replace(' + ', ' or ')}. File review is free. Compare the direct license and Mac App Store unlock.`, tags:['sitePages'], order:6};
 
 export default function ({base, site, releases}) {
   const sale = promotionFor(site);

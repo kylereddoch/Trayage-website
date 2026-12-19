@@ -73,6 +73,11 @@ for (const [port, base] of [[4175, '/'], [4176, '/Trayage-website/']]) {
         if (path === '' || path === 'download/') {
           expect(app.operatingSystem).toBe(`macOS ${releases.minimumMacOS} or later`);
           expect(app.downloadUrl).toBe(releases.direct.url);
+          expect(app.processorRequirements).toBe(releases.direct.architectures.replace(' + ', ' or '));
+          expect(app.screenshot).toBe(`${site.origin}${base}assets/brand-violet/overview-light.png`);
+          expect(app.featureList).toEqual(expect.arrayContaining([
+            expect.stringMatching(/SHA-256, enabled by default/), 'Optional folder-size reminders'
+          ]));
           expect(app.offers.price).toBe(site.pricing.oneTimeUSD);
           expect(app.offers.priceCurrency).toBe('USD');
           expect(app.offers.url).toBe(`${site.origin}${base}download/`);
